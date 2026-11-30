@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate stats card
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python3 .github/scripts/stats.py
       - name: Commit if changed

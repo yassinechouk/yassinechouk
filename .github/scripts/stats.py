@@ -43,12 +43,12 @@ def fetch():
         pullRequests {{ totalCount }}
         issues {{ totalCount }}
         repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {{ totalCount }}
-        contributionsCollection(from: "{since}") {{ totalCommitContributions }}
+        contributionsCollection(from: "{since}") {{ totalCommitContributions restrictedContributionsCount }}
     }} }}""")
     return {
         "name": u["name"] or USER,
         "stars": stars,
-        "commits": u["contributionsCollection"]["totalCommitContributions"],
+        "commits": u["contributionsCollection"]["totalCommitContributions"] + u["contributionsCollection"]["restrictedContributionsCount"],
         "prs": u["pullRequests"]["totalCount"],
         "issues": u["issues"]["totalCount"],
         "contrib": u["repositoriesContributedTo"]["totalCount"],
