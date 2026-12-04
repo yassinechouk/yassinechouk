@@ -30,7 +30,10 @@ I design the hardware and write the firmware that runs on it: power stages, cont
 ## Featured projects
 
 ### [Analog buck converter for Raspberry Pi 5](https://github.com/yassinechouk/buck-pi5)
-5 A buck converter built from analog circuitry only (no MCU, no controller IC), with type III compensation, overvoltage protection and current limiting. Validated in LTspice (5.17 V output, 10.7 mV p-p ripple at nominal load), with testbenches for load steps and fault cases. Schematic and PCB designed in KiCad. **Simulation and PCB design only, not fabricated.**
+100 kHz, 5.17 V / 5 A buck from a 2S–6S LiPo (7–26 V), built from analog circuitry only (no MCU, no controller IC): type III compensation, latched OVP, SCR crowbar, latched current limit, reverse-polarity protection.
+- **Hardware:** KiCad 10, 8 hierarchical sheets (ERC clean), 4-layer 100 × 60 mm PCB (DRC clean), 93-part BOM with real part numbers, Gerbers ready
+- **Validation:** LTspice design model, then an ngspice run of the KiCad netlist with real-part models: 7–12 mV p-p ripple and 91.6–94.7 % efficiency at 5 A, output held ≤ 6.1 V even with the MOSFET shorted
+- **Status:** designed and simulated, not built yet
 
 ### [STM32 dual-slot OTA bootloader](https://github.com/yassinechouk/BOOTLOADER_OTA)
 Bare-metal bootloader for the STM32L476RG with two firmware slots, image verification, watchdog-backed automatic rollback and Wi-Fi updates.
