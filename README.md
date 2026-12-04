@@ -29,7 +29,7 @@ I design the hardware and write the firmware that runs on it: power stages, cont
 
 ## Featured projects
 
-### [Analog buck converter for Raspberry Pi 5](https://github.com/yassinechouk/analog-buck-pi5)
+### [Analog buck converter for Raspberry Pi 5](https://github.com/yassinechouk/buck-pi5)
 5 A buck converter built from analog circuitry only (no MCU, no controller IC), with type III compensation, overvoltage protection and current limiting. Validated in LTspice (5.17 V output, 10.7 mV p-p ripple at nominal load), with testbenches for load steps and fault cases. Schematic and PCB designed in KiCad. **Simulation and PCB design only, not fabricated.**
 
 ### [STM32 dual-slot OTA bootloader](https://github.com/yassinechouk/BOOTLOADER_OTA)
